@@ -1,25 +1,34 @@
-
-
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { BookProvider } from "./context/BookContext";
-import Home from "./pages/Home";
-import AddBook from "./pages/AddBook";
-import EditBook from "./pages/EditBook";
-
+import Navbar from "./components/Navbar";
 import { Toaster } from "react-hot-toast";
+import HeroSection from "./components/HeroSection";
+import PopularCategories from "./components/PopularCategories";
+import SpecialOffers from "./components/SpecialOffers";
+import FoodMenu from "./components/FoodMenu";
+import Checkout from "./components/Checkout";
+import CustomerReviews from "./components/CustomerReviews";
+import AboutUs from "./components/AboutUs";
+import Footer from "./components/Footer";
+
 
 function App() {
   return (
-    <BookProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/add" element={<AddBook />} />
-          <Route path="/edit/:id" element={<EditBook />} />
-        </Routes>
-      </Router>
+    <>
+      <Navbar />
       <Toaster position="top-right" reverseOrder={false} />
-    </BookProvider>
+      <div className="pt-20">
+        {/* Baaki website sections yaha ayenge */}
+            <HeroSection />
+             <PopularCategories />
+              <SpecialOffers />
+              <FoodMenu/>
+              <CustomerReviews/>
+              <AboutUs/>
+             
+              <Checkout/>
+              <Footer/>
+             
+      </div>
+    </>
   );
 }
 
